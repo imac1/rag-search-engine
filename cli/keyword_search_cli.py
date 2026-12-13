@@ -1,4 +1,5 @@
 import argparse
+from lib.keyword_search import search
 
 
 def main() -> None:
@@ -13,12 +14,16 @@ def main() -> None:
     match args.command:
         case "search":
             QUERY = args.query
-            print (f"Searching for: {QUERY}")
-            pass
+            print(f"Searching for: {QUERY}")
+
+            results = search(QUERY)
+
+            for index, movie in enumerate(results, start=1):
+                print(f"{index}. {movie['title']}")
+            
         case _:
             parser.print_help()
 
 
 if __name__ == "__main__":
     main()
-
